@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Finance Manager — Smarter Money Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#060914;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:#315cff;
+    opacity:.12;
+    filter:blur(150px);
+    top:-200px;
+    left:-150px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#7a3cff;
+    opacity:.08;
+    filter:blur(150px);
+    bottom:-200px;
+    right:-150px;
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    height:75px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 7%;
+
+    background:rgba(6,9,20,.75);
+    backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:19px;
+    font-weight:800;
+}
+
+.logoBox{
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:11px;
+
+    background:linear-gradient(135deg,#5b82ff,#795cff);
+
+    box-shadow:0 8px 30px rgba(82,110,255,.35);
+}
+
+.logoBlue{
+    color:#6d91ff;
+}
+
+.navlinks{
+    display:flex;
+    gap:32px;
+}
+
+.navlinks a{
+    color:#929bad;
+    text-decoration:none;
+    font-size:14px;
+
+    transition:.3s;
+}
+
+.navlinks a:hover{
+    color:white;
+}
+
+.navButton{
+    text-decoration:none;
+
+    padding:11px 18px;
+
+    background:white;
+    color:#070a13;
+
+    border-radius:9px;
+
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+    min-height:720px;
+
+    padding:100px 7% 80px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:60px;
+
+    align-items:center;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:8px 13px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:50px;
+
+    color:#aeb9d2;
+
+    background:rgba(255,255,255,.035);
+
+    font-size:12px;
+
+    margin-bottom:25px;
+}
+
+.badgeDot{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#6c91ff;
+
+    box-shadow:0 0 15px #6c91ff;
+}
+
+.hero h1{
+    font-size:clamp(45px,6vw,76px);
+
+    line-height:1.02;
+
+    letter-spacing:-4px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#6e9aff,#9c7dff);
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+}
+
+.heroText{
+    color:#8d96aa;
+
+    max-width:560px;
+
+    line-height:1.8;
+
+    margin-top:25px;
+
+    font-size:16px;
+}
+
+.buttons{
+    display:flex;
+
+    gap:13px;
+
+    margin-top:32px;
+
+    flex-wrap:wrap;
+}
+
+.primary{
+    text-decoration:none;
+
+    padding:15px 22px;
+
+    border-radius:10px;
+
+    background:linear-gradient(135deg,#638cff,#755cff);
+
+    color:white;
+
+    font-weight:bold;
+
+    font-size:14px;
+
+    box-shadow:0 15px 40px rgba(75,100,255,.25);
+
+    transition:.3s;
+}
+
+.primary:hover{
+    transform:translateY(-3px);
+}
+
+.secondary{
+    text-decoration:none;
+
+    padding:15px 22px;
+
+    border-radius:10px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    color:#bdc5d6;
+
+    font-size:14px;
+}
+
+/* DASHBOARD PREVIEW */
+
+.preview{
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:20px;
+
+    background:#0b101c;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 40px 100px rgba(0,0,0,.55),
+    0 0 80px rgba(72,100,255,.1);
+
+    transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);
+}
+
+.window{
+    height:45px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-bottom:1px solid rgba(255,255,255,.07);
+
+    color:#70798c;
+
+    font-size:11px;
+
+    position:relative;
+}
+
+.dots{
+    position:absolute;
+    left:16px;
+
+    display:flex;
+    gap:6px;
+}
+
+.dots span{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#303747;
+}
+
+.dashboard{
+    display:flex;
+    min-height:440px;
+}
+
+.sidebar{
+    width:65px;
+
+    border-right:1px solid rgba(255,255,255,.06);
+
+    display:flex;
+    align-items:center;
+
+    flex-direction:column;
+
+    padding-top:20px;
+
+    gap:18px;
+}
+
+.smallLogo{
+    width:30px;
+    height:30px;
+
+    border-radius:8px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#638cff;
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+}
+
+.sideIcon{
+    width:35px;
+    height:35px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#657085;
+
+    border-radius:8px;
+}
+
+.sideIcon.active{
+    background:rgba(91,140,255,.14);
+    color:white;
+}
+
+.dashContent{
+    flex:1;
+
+    padding:25px;
+}
+
+.dashTop{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.dashTop small{
+    color:#687287;
+    font-size:9px;
+}
+
+.dashTop h3{
+    font-size:17px;
+    margin-top:4px;
+}
+
+.profile{
+    width:30px;
+    height:30px;
+
+    border-radius:50%;
+
+    background:#252e41;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:10px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+    margin-top:20px;
+}
+
+.moneyCard{
+    padding:17px;
+
+    border-radius:11px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:rgba(255,255,255,.025);
+}
+
+.moneyCard small{
+    color:#70798c;
+    font-size:9px;
+}
+
+.moneyCard h2{
+    font-size:21px;
+    margin-top:8px;
+}
+
+.green{
+    color:#5fd39b;
+    font-size:9px;
+}
+
+.chart{
+    margin-top:12px;
+
+    padding:17px;
+
+    border-radius:11px;
+
+    border:1px solid rgba(255,255,255,.07);
+}
+
+.chartHeader{
+    display:flex;
+    justify-content:space-between;
+
+    font-size:9px;
+
+    color:#aeb6c6;
+}
+
+.bars{
+    height:120px;
+
+    display:flex;
+
+    align-items:end;
+
+    gap:10px;
+
+    padding-top:20px;
+}
+
+.bar{
+    flex:1;
+
+    background:linear-gradient(#7094ff,#3c4f9c);
+
+    border-radius:5px 5px 2px 2px;
+
+    opacity:.75;
+}
+
+.bar:nth-child(1){height:35%}
+.bar:nth-child(2){height:55%}
+.bar:nth-child(3){height:42%}
+.bar:nth-child(4){height:80%}
+.bar:nth-child(5){height:53%}
+.bar:nth-child(6){height:91%}
+.bar:nth-child(7){height:67%}
+
+/* INTRO */
+
+.intro{
+    text-align:center;
+
+    padding:25px;
+
+    border-top:1px solid rgba(255,255,255,.06);
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    color:#727c8e;
+
+    font-size:13px;
+}
+
+/* SECTIONS */
+
+section{
+    padding:120px 7%;
+}
+
+.sectionTitle{
+    text-align:center;
+
+    max-width:700px;
+
+    margin:auto;
+}
+
+.label{
+    color:#6b91ff;
+
+    letter-spacing:2px;
+
+    font-size:10px;
+
+    font-weight:bold;
+
+    margin-bottom:16px;
+}
+
+.sectionTitle h2{
+    font-size:clamp(35px,5vw,55px);
+
+    letter-spacing:-2px;
+}
+
+.sectionTitle p{
+    color:#7f899b;
+
+    line-height:1.7;
+
+    margin-top:18px;
+}
+
+/* FEATURES */
+
+.features{
+    max-width:1100px;
+
+    margin:60px auto 0;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:15px;
+}
+
+.feature{
+    padding:30px;
+
+    min-height:230px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    border-radius:17px;
+
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.045),
+        rgba(255,255,255,.015)
+    );
+
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+
+    border-color:rgba(105,140,255,.35);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.icon{
+    width:45px;
+    height:45px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(91,140,255,.1);
+
+    font-size:20px;
+
+    margin-bottom:22px;
+}
+
+.feature h3{
+    font-size:18px;
+}
+
+.feature p{
+    color:#747e91;
+
+    line-height:1.7;
+
+    font-size:13px;
+
+    margin-top:10px;
+}
+
+/* WORKFLOW */
+
+.workflow{
+    background:#090d17;
+
+    border-top:1px solid rgba(255,255,255,.05);
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.steps{
+    max-width:900px;
+
+    margin:65px auto 0;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+.step{
+    text-align:center;
+
+    padding:35px 20px;
+
+    border:1px solid rgba(255,255,255,.06);
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.02);
+}
+
+.number{
+    color:#6b91ff;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+}
+
+.step h3{
+    font-size:20px;
+}
+
+.step p{
+    color:#737d90;
+
+    font-size:12px;
+
+    line-height:1.7;
+
+    margin-top:10px;
+}
+
+/* SECURITY */
+
+.security{
+    display:grid;
+
+    grid-template-columns:1fr 400px;
+
+    gap:80px;
+
+    align-items:center;
+}
+
+.security h2{
+    font-size:clamp(38px,5vw,58px);
+
+    letter-spacing:-2px;
+
+    line-height:1.08;
+}
+
+.securityText{
+    color:#7d879a;
+
+    line-height:1.8;
+
+    margin-top:20px;
+
+    max-width:600px;
+}
+
+.points{
+    margin-top:25px;
+
+    display:grid;
+
+    gap:14px;
+
+    color:#aeb7c8;
+
+    font-size:13px;
+}
+
+.points span{
+    color:#61d49c;
+
+    margin-right:8px;
+}
+
+.lockCard{
+    padding:35px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    background:linear-gradient(145deg,#101624,#0b0f18);
+
+    text-align:center;
+
+    box-shadow:0 30px 70px rgba(0,0,0,.35);
+}
+
+.lockIcon{
+    font-size:35px;
+
+    margin-bottom:15px;
+}
+
+.lockCard h3{
+    font-size:20px;
+}
+
+.lockCard p{
+    color:#70798b;
+
+    font-size:12px;
+
+    line-height:1.7;
+
+    margin:12px 0 20px;
+}
+
+.password{
+    padding:13px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:#060911;
+
+    border-radius:8px;
+
+    letter-spacing:7px;
+
+    color:#7f9cff;
+}
+
+.unlock{
+    width:100%;
+
+    margin-top:13px;
+
+    padding:12px;
+
+    border:0;
+
+    border-radius:8px;
+
+    background:#5d83ff;
+
+    color:white;
+
+    font-weight:bold;
+}
+
+/* CUSTOM */
+
+.custom{
+    background:#090d17;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:80px;
+
+    align-items:center;
+}
+
+.custom h2{
+    font-size:clamp(38px,5vw,58px);
+
+    letter-spacing:-2px;
+
+    line-height:1.08;
+}
+
+.custom p{
+    color:#7d879a;
+
+    line-height:1.8;
+
+    margin-top:20px;
+
+    max-width:600px;
+}
+
+.customList{
+    display:grid;
+
+    gap:12px;
+}
+
+.customList div{
+    padding:20px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.02);
+
+    color:#b8c0d0;
+}
+
+.customList span{
+    color:#6b91ff;
+
+    margin-right:18px;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+}
+
+.ctaBox{
+    max-width:900px;
+
+    margin:auto;
+
+    padding:80px 30px;
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:
+    radial-gradient(
+        circle at 50% 0%,
+        rgba(90,120,255,.18),
+        transparent 55%
+    ),
+    #0b101a;
+}
+
+.cta h2{
+    font-size:clamp(38px,5vw,60px);
+
+    letter-spacing:-2px;
+}
+
+.cta p{
+    color:#7a8497;
+
+    max-width:550px;
+
+    margin:18px auto 30px;
+
+    line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+    padding:35px 7%;
+
+    border-top:1px solid rgba(255,255,255,.06);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    color:#606a7c;
+
+    font-size:11px;
+}
+
+.footerLogo{
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    color:white;
+
+    font-weight:bold;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .navlinks{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .preview{
+        transform:none;
+    }
+
+    .features{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .security{
+        grid-template-columns:1fr;
+    }
+
+    .custom{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    nav{
+        padding:0 5%;
+    }
+
+    .navButton{
+        display:none;
+    }
+
+    .hero{
+        padding:70px 5%;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    section{
+        padding:90px 5%;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    footer{
+        flex-direction:column;
+
+        gap:15px;
+
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logoBox">F</div>
+
+        Finance<span class="logoBlue">Manager</span>
+
+    </div>
+
+
+    <div class="navlinks">
+
+        <a href="#features">Features</a>
+
+        <a href="#workflow">How It Works</a>
+
+        <a href="#security">Security</a>
+
+        <a href="#contact">Contact</a>
+
+    </div>
+
+
+    <a href="#contact" class="navButton">
+        Request Demo
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="badge">
+
+            <span class="badgeDot"></span>
+
+            SMART FINANCIAL MANAGEMENT
+
+        </div>
+
+
+        <h1>
+
+            Your money.
+
+            <span class="gradient">
+                Your control.
+            </span>
+
+        </h1>
+
+
+        <p class="heroText">
+
+            Finance Manager brings expenses, bills,
+            reminders and financial organization
+            together in one modern and intuitive
+            experience.
+
+        </p>
+
+
+        <div class="buttons">
+
+            <a href="#contact" class="primary">
+                Request a Demo →
+            </a>
+
+            <a href="#features" class="secondary">
+                Explore Features
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- APP PREVIEW -->
+
+    <div class="preview">
+
+        <div class="window">
+
+            <div class="dots">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+            Finance Manager
+
+        </div>
+
+
+        <div class="dashboard">
+
+
+            <div class="sidebar">
+
+                <div class="smallLogo">F</div>
+
+                <div class="sideIcon active">⌂</div>
+
+                <div class="sideIcon">₹</div>
+
+                <div class="sideIcon">▣</div>
+
+                <div class="sideIcon">◷</div>
+
+            </div>
+
+
+            <div class="dashContent">
+
+                <div class="dashTop">
+
+                    <div>
+
+                        <small>
+                            WELCOME BACK
+                        </small>
+
+                        <h3>
+                            Financial Overview
+                        </h3>
+
+                    </div>
+
+
+                    <div class="profile">
+                        A
+                    </div>
+
+                </div>
+
+
+                <div class="cards">
+
+                    <div class="moneyCard">
+
+                        <small>
+                            TOTAL BALANCE
+                        </small>
+
+                        <h2>
+                            ₹84,250
+                        </h2>
+
+                        <span class="green">
+                            ↑ 12.4%
+                        </span>
+
+                    </div>
+
+
+                    <div class="moneyCard">
+
+                        <small>
+                            MONTHLY EXPENSE
+                        </small>
+
+                        <h2>
+                            ₹18,420
+                        </h2>
+
+                        <span style="color:#697286;font-size:9px;">
+                            This month
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart">
+
+                    <div class="chartHeader">
+
+                        <span>
+                            Spending Overview
+                        </span>
+
+                        <span>
+                            Last 7 days
+                        </span>
+
+                    </div>
+
+
+                    <div class="bars">
+
+                        <div class="bar"></div>
+
+                        <div class="bar"></div>
+
+                        <div class="bar"></div>
+
+                        <div class="bar"></div>
+
+                        <div class="bar"></div>
+
+                        <div class="bar"></div>
+
+                        <div class="bar"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRO -->
+
+<div class="intro">
+
+    Everything you need to organize your financial life — in one place.
+
+</div>
+
+
+<!-- FEATURES -->
+
+<section id="features">
+
+    <div class="sectionTitle">
+
+        <div class="label">
+            POWERFUL FEATURES
+        </div>
+
+        <h2>
+
+            Everything you need.
+
+            <span class="gradient">
+                Nothing unnecessary.
+            </span>
+
+        </h2>
+
+        <p>
+
+            A clean financial workspace designed
+            around simplicity and control.
+
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+
+        <div class="feature">
+
+            <div class="icon">
+                ₹
+            </div>
+
+            <h3>
+                Expense Management
+            </h3>
+
+            <p>
+
+                Organize financial activity
+                and keep track of your expenses
+                in a clear interface.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="icon">
+                🧾
+            </div>
+
+            <h3>
+                Bill Organization
+            </h3>
+
+            <p>
+
+                Keep important bills and
+                payment information organized
+                and accessible.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="icon">
+                🔔
+            </div>
+
+            <h3>
+                Smart Reminders
+            </h3>
+
+            <p>
+
+                Stay aware of important
+                financial tasks with reminders.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="icon">
+                📅
+            </div>
+
+            <h3>
+                Financial Calendar
+            </h3>
+
+            <p>
+
+                Organize important financial
+                dates and events.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="icon">
+                📊
+            </div>
+
+            <h3>
+                Visual Dashboard
+            </h3>
+
+            <p>
+
+                Understand your financial
+                activity through a clean dashboard.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="icon">
+                🔐
+            </div>
+
+            <h3>
+                Protected Entry
+            </h3>
+
+            <p>
+
+                Access the application through
+                a protected entry screen.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="workflow" id="workflow">
+
+    <div class="sectionTitle">
+
+        <div class="label">
+            HOW IT WORKS
+        </div>
+
+        <h2>
+
+            Simple.
+
+            <span class="gradient">
+                Powerful.
+            </span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="number">
+                01
+            </div>
+
+            <h3>
+                Add
+            </h3>
+
+            <p>
+
+                Add your financial
+                information and expenses.
+
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                02
+            </div>
+
+            <h3>
+                Organize
+            </h3>
+
+            <p>
+
+                Keep expenses, bills
+                and reminders organized.
+
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                03
+            </div>
+
+            <h3>
+                Understand
+            </h3>
+
+            <p>
+
+                Understand your
+                financial activity faster.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- SECURITY -->
+
+<section class="security" id="security">
+
+    <div>
+
+        <div class="label">
+            PRIVACY & ACCESS
+        </div>
+
+        <h2>
+
+            Designed with
+
+            <span class="gradient">
+                protection
+            </span>
+
+            in mind.
+
+        </h2>
+
+
+        <p class="securityText">
+
+            Finance Manager provides a focused
+            entry experience designed to keep
+            the application behind a protected
+            access screen.
+
+        </p>
+
+
+        <div class="points">
+
+            <div>
+                <span>✓</span>
+                Protected application entry
+            </div>
+
+            <div>
+                <span>✓</span>
+                Clean financial interface
+            </div>
+
+            <div>
+                <span>✓</span>
+                Designed for responsible data handling
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="lockCard">
+
+        <div class="lockIcon">
+            🔒
+        </div>
+
+        <h3>
+            Protected Access
+        </h3>
+
+        <p>
+
+            Enter your password to
+            access Finance Manager.
+
+        </p>
+
+
+        <div class="password">
+
+            • • • •
+
+        </div>
+
+
+        <button class="unlock">
+            Unlock
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOMIZATION -->
+
+<section class="custom">
+
+    <div>
+
+        <div class="label">
+            CUSTOMIZATION
+        </div>
+
+        <h2>
+
+            Make it
+
+            <span class="gradient">
+                yours.
+            </span>
+
+        </h2>
+
+
+        <p>
+
+            Finance Manager can be adapted
+            for different businesses and
+            individual requirements.
+
+        </p>
+
+    </div>
+
+
+    <div class="customList">
+
+        <div>
+
+            <span>01</span>
+
+            Custom Branding
+
+        </div>
+
+
+        <div>
+
+            <span>02</span>
+
+            Custom Colors
+
+        </div>
+
+
+        <div>
+
+            <span>03</span>
+
+            Feature Modifications
+
+        </div>
+
+
+        <div>
+
+            <span>04</span>
+
+            Business-Specific Versions
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta" id="contact">
+
+    <div class="ctaBox">
+
+        <div class="label">
+            INTERESTED?
+        </div>
+
+
+        <h2>
+
+            Ready to see
+
+            <span class="gradient">
+                Finance Manager?
+            </span>
+
+        </h2>
+
+
+        <p>
+
+            Explore the application,
+            discuss customization options
+            and discover how it can be adapted
+            for your needs.
+
+        </p>
+
+
+        <a
+        href="mailto:YOUR_EMAIL@gmail.com?subject=Finance Manager Demo"
+        class="primary">
+
+            Contact Seller →
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footerLogo">
+
+        <div class="logoBox">
+            F
+        </div>
+
+        Finance<span class="logoBlue">
+            Manager
+        </span>
+
+    </div>
+
+
+    <div>
+
+        © 2026 Finance Manager
+
+    </div>
+
+
+    <div>
+
+        Smart Financial Management
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>
